@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>麻雀ゲーム - プレイヤー待機室</title>
+        <link rel="stylesheet" href="/static/css/style.css">
+    </head>
+    <body>
+        <h1>プレイヤー待機室</h1>
+        <p>ルームID: {{ room_id }}</p>
+        <p>参加者数: <span id="count">0/4</span></p> 
+        <p>4人揃うとゲームが開始されます</p>
+    </body>
+</html>
+
+<script>
+
+const room_id = "{{ room_id }}"
+const player_id = sessionStorage.getItem("player_id")
+
+const ws = new WebSocket(
+    `ws://${location.host}/ws/${room_id}`
+)
+
+ws.onmessage = (event) => {
+
+    const data = JSON.parse(event.data)
+
+    if(data.type === "waiting"){
+        document.getElementById("count").innerText =
+            `${data.count}/4`
+    }
+
+    if(data.type === "start"){
+        window.location.href = `/r/${room_id}`
+    }
+}
+</script>

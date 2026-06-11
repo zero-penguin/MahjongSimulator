@@ -1,0 +1,144 @@
+<div id="gameStartArea"></div>
+{% if is_room_end %}
+    <div id="room_end" style="display: none;">{{room_end|safe}}</div>
+{% endif %}
+
+<h1>
+    <div id="gameEndMessage">
+        {% if game_state.win_type == "ron" %}
+            {{ game_state.winner_id }}が{{ game_state.loser_id }}から{{ game_state.win_type }}で勝利です！
+        {% elif game_state.win_type == "tsumo" %}
+            {{ game_state.winner_id }}が{{ game_state.win_type }}で勝利です！
+        {% else %}
+            流局
+        {% endif %}
+    </div>
+</h1>
+
+
+<div id="gameInfo">
+    <span style="display: none;">
+        <input type="hidden" id="jong_id" value="{{ room_state.jong_id }}" />
+        <input type="hidden" id="btnAutoStop" />
+        {% for player_id in room_state.players %}
+            <input type="checkbox" id="player{{ player_id }}cpu" value="0" {% if room_state.players[player_id].ai_mode %}checked{% endif %} />
+            <input type="hidden" id="name{{ player_id }}" value="{{ room_state.players[player_id].name }}" />
+            <input type="hidden" id="cpu{{ player_id }}" value="{{ room_state.players[player_id].id }}" />
+        {% endfor %}
+    </span>
+    <p>
+        <strong>ドラ表示牌:</strong>
+        {% if game_state.wall.wang_tile.dora_display_indicator.is_open %}
+            {{ game_state.wall.wang_tile.dora_display_indicator.tile.tile_name }}
+        {% endif %}
+    </p>
+    <p>
+        <strong>裏ドラ表示牌:</strong>
+        {% if game_state.wall.wang_tile.ura_dora_display_indicator.is_open %}
+            {{ game_state.wall.wang_tile.ura_dora_display_indicator.tile.tile_name }}
+        {% endif %}
+    </p>
+    <p>
+        <strong>カンドラ表示牌:</strong>
+        {% for kan_dora in game_state.wall.wang_tile.kandora_display_indicator %}
+            {% if kan_dora.is_open %}
+                <span>{{ kan_dora.tile.tile_name }}</span>
+            {% endif %}
+        {% endfor %}
+    </p>
+    <p>
+        <strong>裏カンドラ表示牌:</strong>
+        {% for ura_kan_dora in game_state.wall.wang_tile.ura_kandora_display_indicator %}
+            {% if ura_kan_dora.is_open %}
+                <span>{{ ura_kan_dora.tile.tile_name }}</span>
+            {% endif %}
+        {% endfor %}
+    </p>
+
+    {% if is_spectating %}
+        {% if is_room_end %}
+            <button id="btnGameResult" onclick="GameResult()">リザルト</button>
+        {% endif %}
+    {% else %}
+        {% if is_room_end %}
+            <button id="btnGameResult" onclick="GameResult()">リザルト</button>
+        {% else %}
+            <button id="btnAutoStart" onclick="GameStart()">次局開始</button>
+            
+            <button id="btnDebugStart" onclick="GameDebugStart()">次局開始(デバグ)</button>
+        {% endif %}
+    {% endif %}
+</div>
+
+
+<!-- プレイヤー情報 -->
+<div class="players">
+    {% for player in game_state.players %}
+        {% if game_state.winner_id %}
+            {% if game_state.winner_id == player.id %}
+                <div class="player">
+                    <!-- 手牌 -->
+                    <div class="conceal">
+                        <strong>手牌:</strong>
+                        {% for tile in player.conceal %}
+                            {% if tile.red %}
+                                <span class="tile red">
+                                    {{ tile.tile_name }}
+                                </span>
+                            {% else %}
+                                <span class="tile">
+                                    {{ tile.tile_name }}
+                                </span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- ツモ牌 -->
+                    <div class="tsumo">
+                        <strong>ツモ牌:</strong>
+                        {% if player.draw_tile %}
+                            <span class="tile {% if player.draw_tile.red %}red{% endif %}">
+                                {{ player.draw_tile.tile_name }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    
+                    {{ room_game_tiles[player.id]|safe }}
+
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="player">
+                <!-- 手牌 -->
+                <div class="conceal">
+                    <strong>手牌:</strong>
+                    {% for tile in player.conceal %}
+                        {% if tile.red %}
+                            <span class="tile red">
+                                {{ tile.tile_name }}
+                            </span>
+                        {% else %}
+                            <span class="tile">
+                                {{ tile.tile_name }}
+                            </span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- ツモ牌 -->
+                <div class="tsumo">
+                    <strong>ツモ牌:</strong>
+                    {% if player.draw_tile %}
+                        <span class="tile {% if player.draw_tile.red %}red{% endif %}">
+                            {{ player.draw_tile.tile_name }}
+                        </span>
+                    {% endif %}
+                </div>
+                
+                {{ room_game_tiles[player.id]|safe }}
+
+            </div>
+        {% endif %}
+    {% endfor %}
+</div>
+

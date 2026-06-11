@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>麻雀ゲーム</title>
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="stylesheet" href="/static/css/observation_room.css">
+    </head>
+    <body>
+        {% if is_spectating %}
+            {% if view_mode == "game" %}
+                <script>
+                    window.addEventListener("load", function() {
+                        StartAutoReload();
+                    });
+
+                    var isAutoReload = false;
+                    const sleep2 = (time) => new Promise((r) => setTimeout(r, time));//timeはミリ秒
+
+                    async function StartAutoReload() {
+                        isAutoReload=true;
+                        while(isAutoReload)
+                        {
+                            await sleep2(1000);
+                            DrawGame();
+                            if(document.getElementById("btnAutoStop")!=null)
+                                isAutoReload=false;
+                        }
+                    }
+
+                    // HTML書き換え
+                    async function DrawGame() {
+                        // 返却html格納
+                        var responsedata = null;
+                        // リクエストjson
+                        var requestdata = {
+                            room_id: "{{ room_id }}",
+                            is_spectating: "true",
+                        };
+                        
+                        // ゲーム開始API呼び出し
+                        var response = await fetch("/room_draw/",{
+                            method: "POST",
+                            credentials: "include",
+                            headers:{ 
+                                "Content-Type":"application/json",
+                            },
+                            body: JSON.stringify(requestdata),
+                        });
+                        // 返却値を変数にセット
+                        responsedata = await response.text();
+                        if(responsedata!=null)
+                        {
+                            // HTML書き換え
+                            document.getElementById("main_content").innerHTML = responsedata;
+                        }
+                    }
+
+                </script>
+            {% endif %}
+        {% else %}
+            {% if view_mode == "game" %}
+                {% if not is_debug %}
+                    <script>
+                        window.addEventListener("load", function() {
+                            StartAutoReload();
+                        });
+                    </script>
+                {% endif %}
+            {% endif %}
+            <script>
+                var wait = 300;
+                var isAutoReload = false;
+                const sleep1 = (time) => new Promise((r) => setTimeout(r, time));//timeはミリ秒
+                
+                async function StartAutoReload() {
+                    isAutoReload=true;
+                    while(isAutoReload)
+                    {
+                        await sleep1(wait);
+                        if(document.getElementById("btnAutoTempStop")==null || document.getElementById("btnAutoTempStop").value!="1")
+                            DrawGame();
+                        if(document.getElementById("btnAutoStop")!=null)
+                            isAutoReload=false;
+                    }
+                }
+
+                function StopAutoReload(){
+                    isAutoReload=false;
+                }
+                
+                // 鳴き(ツモ和了りも兼ねる)
+                async function CallMeld(player_id, meld_type) {
+                    // リクエストjson
+                    // 返却json格納
+                    var responsedata = null;
+                    // リクエストjson
+                    var requestdata = { 
+                        room_id: "{{room_id}}",
+                        player_id: player_id,
+                        meld_type: meld_type,
+                    };
+                    
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/game_meld/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{ "Content-Type":"application/json",},
+                        body: JSON.stringify(requestdata),
+                    });
+                    if(response!=null)
+                    {
+                        // none.
+                    }
+                    
+                    await DrawGame();
+                }
+                
+                // 打牌
+                async function DiscardTile(player_id, tile_index) {
+                    // リクエストjson
+                    // 返却json格納
+                    var responsedata = null;
+                    // リクエストjson
+                    var requestdata = { 
+                        room_id: "{{room_id}}",
+                        player_id: player_id,
+                        tile_index: tile_index,
+                    };
+                    
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/game_discard/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{ "Content-Type":"application/json",},
+                        body: JSON.stringify(requestdata),
+                    });
+                    // if(response.ok)
+                    // {
+                    //     await DrawGame();
+                    //     if(responsedata["status"] > 0)
+                    //         StopAutoReload();
+                    // }
+                    
+                    await DrawGame();
+                }
+
+                // HTML書き換え
+                async function DrawGame() {
+                    // 返却html格納
+                    var responsedata = null;
+                    // リクエストjson
+                    var requestdata = {
+                        room_id: "{{ room_id }}",
+                    };
+                    
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/room_draw/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{ 
+                            "Content-Type":"application/json",
+                        },
+                        body: JSON.stringify(requestdata),
+                    });
+                    // 返却値を変数にセット
+                    responsedata = await response.text();
+                    if(responsedata!=null)
+                    {
+                        // HTML書き換え
+                        document.getElementById("main_content").innerHTML = responsedata;
+                    }
+                }
+
+                // game開始(デバグ用)
+                async function GameDebugStart()
+                {
+                    // 返却json格納
+                    var responsedata = null;
+
+                    var jong_id = document.getElementById("jong_id").value;
+                    var p1 = document.getElementById("player1cpu").checked;
+                    var n1 = document.getElementById("name1").value;
+                    var c1 = document.getElementById("cpu1").value;
+                    var p2 = document.getElementById("player2cpu").checked;
+                    var n2 = document.getElementById("name2").value;
+                    var c2 = document.getElementById("cpu2").value;
+                    var p3 = document.getElementById("player3cpu").checked;
+                    var n3 = document.getElementById("name3").value;
+                    var c3 = document.getElementById("cpu3").value;
+                    var p4 = document.getElementById("player4cpu").checked;
+                    var n4 = document.getElementById("name4").value;
+                    var c4 = document.getElementById("cpu4").value;
+                    // リクエストjson
+                    var requestdata = { room_id: "{{room_id}}",
+                        jong_id: jong_id,
+                        players: [
+                            {player_id: 1, player_name: n1, ai_mode: p1, cpu: c1},
+                            {player_id: 2, player_name: n2, ai_mode: p2, cpu: c2},
+                            {player_id: 3, player_name: n3, ai_mode: p3, cpu: c3},
+                            {player_id: 4, player_name: n4, ai_mode: p4, cpu: c4},
+                        ],
+                    };
+
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/room_debug_gamestart/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{
+                            "Content-Type":"application/json",
+                        },
+                        body: JSON.stringify(requestdata),
+                    });
+                    responsedata = await response.json();
+                    if(responsedata!=null)
+                    {
+                        // none.
+                    }
+                    await DrawGame();
+                }
+
+                // 次ターン(デバグ用)
+                async function GameDebugNext() {
+                    // リクエストjson
+                    // 返却json格納
+                    var responsedata = null;
+                    // リクエストjson
+                    var requestdata = { room_id: "{{room_id}}"};
+                    
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/room_debug_gamenext/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{ 
+                            "Content-Type":"application/json",
+                        },
+                        body: JSON.stringify(requestdata),
+                    });
+                    responsedata = await response.json();
+                    if(responsedata!=null)
+                    {
+                        await DrawGame();
+                        if(responsedata["status"] > 0)
+                        {
+                            var btn = document.getElementById("btnDebugNext");
+                            if(btn != null)
+                                btn.disabled=true;
+                        }
+                    }
+                    
+                    await DrawGame();
+                }
+
+                // game開始
+                async function GameStart()
+                {
+                    // 返却json格納
+                    var responsedata = null;
+
+                    var jong_id = document.getElementById("jong_id").value;
+                    var p1 = document.getElementById("player1cpu").checked;
+                    var n1 = document.getElementById("name1").value;
+                    var c1 = document.getElementById("cpu1").value;
+                    var p2 = document.getElementById("player2cpu").checked;
+                    var n2 = document.getElementById("name2").value;
+                    var c2 = document.getElementById("cpu2").value;
+                    var p3 = document.getElementById("player3cpu").checked;
+                    var n3 = document.getElementById("name3").value;
+                    var c3 = document.getElementById("cpu3").value;
+                    var p4 = document.getElementById("player4cpu").checked;
+                    var n4 = document.getElementById("name4").value;
+                    var c4 = document.getElementById("cpu4").value;
+                    // リクエストjson
+                    var requestdata = { room_id: "{{room_id}}",
+                        jong_id: jong_id,
+                        players: [
+                            {player_id: 1, player_name: n1, ai_mode: p1, cpu: c1},
+                            {player_id: 2, player_name: n2, ai_mode: p2, cpu: c2},
+                            {player_id: 3, player_name: n3, ai_mode: p3, cpu: c3},
+                            {player_id: 4, player_name: n4, ai_mode: p4, cpu: c4},
+                        ],
+                    };
+
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/room_gamestart/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{
+                            "Content-Type":"application/json",
+                        },
+                        body: JSON.stringify(requestdata),
+                    });
+                    responsedata = await response.json();
+                    if(responsedata!=null)
+                    {
+                        await DrawGame();
+                        StartAutoReload()
+                    }
+                }
+
+                // game終了
+                async function GameResult()
+                {
+                    // HTML書き換え
+                    document.getElementById("main_content").innerHTML = document.getElementById("room_end").innerHTML;
+                }
+
+                // game終了
+                async function GameEnd()
+                {
+                    // 返却json格納
+                    var responsedata = null;
+
+                    // リクエストjson
+                    var requestdata = { room_id: "{{room_id}}", };
+
+                    // ゲーム開始API呼び出し
+                    var response = await fetch("/room_gameend/",{
+                        method: "POST",
+                        credentials: "include",
+                        headers:{
+                            "Content-Type":"application/json",
+                        },
+                        body: JSON.stringify(requestdata),
+                    });
+                    responsedata = await response.json();
+                    if(responsedata!=null)
+                    {
+                        // none.
+                    }
+                    await DrawGame();
+                }
+            </script>
+        {% endif %}
+
+        <!-- 描画欄 -->
+        <div id="main_content">{{content|safe}}</div>
+    </body>
+</html>

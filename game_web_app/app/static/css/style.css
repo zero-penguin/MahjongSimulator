@@ -1,0 +1,47 @@
+body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.player {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.conceal, .discards {
+    margin-top: 5px;
+}
+
+.tile {
+    display: inline-block;
+    font-size: 30px;
+    margin: 2px;
+    padding: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.tile.new-tile {
+    background-color: #fffa8b; /* ハイライト色 */
+    transform: scale(1.2);
+}
+
+.tile.discarded {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}

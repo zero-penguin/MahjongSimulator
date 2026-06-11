@@ -1,0 +1,10 @@
+fastapi==0.127.0
+uvicorn==0.40.0
+nicegui==3.4.1
+SQLAlchemy==2.0.45
+pymysql==1.1.2
+mahjong==1.4.0
+cryptography==46.0.3
+pytest==9.0.2
+matplotlib==3.10.8
+debugpy==1.8.20

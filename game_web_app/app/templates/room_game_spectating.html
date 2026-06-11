@@ -1,0 +1,71 @@
+<span>room_game_spectating</span>
+<!-- ゲーム開始ボタンを押下すると、観戦画面が表示される    -->
+{% if game_state.turn_play_index >= 1 %}
+    <div id="gameStartArea"></div>
+
+    <h2>対局中</h2>
+
+    <!-- ゲーム情報 -->
+    <div id="gameInfo">
+        <p><strong>ルームID:</strong> {{ room_state.room_id }}</p>
+        <p><strong>ルール:</strong> {{ room_state.jong.jong_name }}</p>
+        <p><strong>ゲーム:</strong> {{ round_state }}</p>
+        <p><strong>現在のターン:</strong> {{ game_state.turn_play_index }}</p>
+        <p><strong>現在のプレイヤー:</strong> {{ game_state.current_player.name }} ({{ game_state.current_player.seat_wind }})</p>
+        <p><strong>山牌の残数:</strong> {{ game_state.wall }}</p>
+        <p><strong>ゲーム終了:</strong> {{ game_state.game_end }}</p>
+        <p>
+            <strong>ドラ表示牌:</strong>
+            {% if game_state.wall.wang_tile.dora_display_indicator.is_open %}
+                {{ game_state.wall.wang_tile.dora_display_indicator.tile.tile_name }}
+            {% endif %}
+        </p>
+        <p>
+            <strong>カンドラ表示牌:</strong>
+            {% for kan_dora in game_state.wall.wang_tile.kandora_display_indicator %}
+                {% if kan_dora.is_open %}
+                    <span>{{ kan_dora.tile.tile_name }}</span>
+                {% endif %}
+            {% endfor %}
+        </p>
+
+    </div>
+
+    <!-- プレイヤー情報 -->
+    <div class="players">
+        {% for player in game_state.players %}
+            <div class="player">
+                <!-- 手牌 -->
+                <div class="conceal">
+                    <strong>手牌:</strong>
+                    {% for tile in player.conceal %}
+                        {% if tile.red %}
+                            <span class="tile red">
+                                {{ tile.tile_name }}
+                            </span>
+                        {% else %}
+                            <span class="tile">
+                                {{ tile.tile_name }}
+                            </span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- ツモ牌 -->
+                <div class="tsumo">
+                    <strong>ツモ牌:</strong>
+                    {% if game_state.current_player.id == player.id %}
+                        {% if player.draw_tile %}
+                            <span class="tile {% if player.draw_tile.red %}red{% endif %}">
+                                {{ player.draw_tile.tile_name }}
+                            </span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+                
+                {{room_game_tiles[player.id]|safe}}
+
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

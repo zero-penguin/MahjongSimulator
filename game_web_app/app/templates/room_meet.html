@@ -1,0 +1,75 @@
+{% if is_spectating %}
+    <h2>待機中</h2>
+{% else %}
+    <h2>ルール設定・面子待ち</h2>
+
+    <div>
+        <span>rule</span>
+        <select id="jong_id">
+            {% for jong in jongs %}
+                {% if jong.jong_id == jongs[0].jong_id %}
+                    <option value="{{ jong.jong_id }}" selected>{{ jong.jong_name }}</option>
+                {% else %}
+                    <option value="{{ jong.jong_id }}">{{ jong.jong_name }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+
+    <div>
+        <span>player 1</span>
+        <input type="text" id="name1" value="hoge" />
+        <label><input type="radio" id="player1user" name="player1" value="1" checked/>操作</label>
+        <label><input type="radio" id="player1cpu" name="player1" value="0" />CPU</label>
+        <select id="cpu1">
+            <option value="meld">鳴き</option>
+            <option value="menzen">門前</option>
+            <option value="dragon">ドラ餅</option>
+            <option value="chunchan" selected>断么</option>
+            <option value="yaochu">么九</option>
+        </select>
+    </div>
+    <div>
+        <span>player 2</span>
+        <input type="text" id="name2" value="fuga" />
+        <label><input type="radio" id="player2user" name="player2" value="1" checked/>操作</label>
+        <label><input type="radio" id="player2cpu" name="player2" value="0" />CPU</label>
+        <select id="cpu2">
+            <option value="meld">鳴き</option>
+            <option value="menzen" selected>門前</option>
+            <option value="dragon">ドラ餅</option>
+            <option value="chunchan">断么</option>
+            <option value="yaochu">么九</option>
+        </select>
+    </div>
+    <div>
+        <span>player 3</span>
+        <input type="text" id="name3" value="foo" />
+        <label><input type="radio" id="player3user" name="player3" value="1" checked/>操作</label>
+        <label><input type="radio" id="player3cpu" name="player3" value="0" />CPU</label>
+        <select id="cpu3">
+            <option value="meld" selected>鳴き</option>
+            <option value="menzen">門前</option>
+            <option value="dragon">ドラ餅</option>
+            <option value="chunchan">断么</option>
+            <option value="yaochu">么九</option>
+        </select>
+    </div>
+    <div>
+        <span>player 4</span>
+        <input type="text" id="name4" value="baa" />
+        <label><input type="radio" id="player4user" name="player4" value="1" checked/>操作</label>
+        <label><input type="radio" id="player4cpu" name="player4" value="0" />CPU</label>
+        <select id="cpu4">
+            <option value="meld">鳴き</option>
+            <option value="menzen">門前</option>
+            <option value="dragon">ドラ餅</option>
+            <option value="chunchan">断么</option>
+            <option value="yaochu" selected>么九</option>
+        </select>
+    </div>
+
+    <button id="btnAutoStart" onclick="GameStart()">対局開始</button>
+
+    <button id="btnDebugStart" onclick="GameDebugStart()">対局開始(デバグ)</button>
+{% endif %}

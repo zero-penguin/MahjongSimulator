@@ -1,0 +1,185 @@
+<span>room_game_tiles</span>
+<!-- 鳴き牌 -->
+<div id="melds">
+    <strong>鳴き牌:</strong>
+    {% if player.melds %}
+        {% for meld in player.melds %}
+            <div>
+                {% if meld.meld_type == "chi" %}
+                    <span class="tile yoko  {% if meld.tiles[0].red %}red{% endif %}">
+                        {{ meld.tiles[0].tile_name }}
+                    </span>
+                    {% if meld.tiles %}
+                        {% for tile in meld.tiles %}
+                            {% if tile.tile_id != meld.meld_tile_id %}
+                                <span class="tile {% if tile.red %}red{% endif %}">
+                                    {{ tile.tile_name }}
+                                </span>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                {% elif meld.meld_type == "pon" %}
+                    {% if room_state.get_kamicha(player.id) == meld.from_player_id %}
+                        <span class="tile yoko {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                    {% elif room_state.get_toimen(player.id) == meld.from_player_id %}
+                        <span class="tile {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                    {% elif room_state.get_shimocha(player.id) == meld.from_player_id %}
+                        <span class="tile {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                    {% else %}
+                        <span class="tile yoko {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                    {% endif %}
+                {% elif meld.meld_type == "kan" %}
+                    {% if meld.from_player_id == player.id %}
+                        <span class="tile ura {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                        <span class="tile ura {% if meld.tiles[3].red %}red{% endif %}">
+                            {{ meld.tiles[3].tile_name }}
+                        </span>
+                    {% elif room_state.get_kamicha(player.id) == meld.from_player_id %}
+                        <span class="tile yoko {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        {% if meld.meld_branch == "kakan" %}
+                            <span class="tile yoko {% if meld.tiles[1].red %}red{% endif %}">
+                                {{ meld.tiles[1].tile_name }}
+                            </span>
+                        {% else %}
+                            <span class="tile {% if meld.tiles[1].red %}red{% endif %}">
+                                {{ meld.tiles[1].tile_name }}
+                            </span>
+                        {% endif %}
+                        <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[3].red %}red{% endif %}">
+                            {{ meld.tiles[3].tile_name }}
+                        </span>
+                    {% elif room_state.get_toimen(player.id) == meld.from_player_id %}
+                        <span class="tile {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        {% if meld.meld_branch == "kakan" %}
+                            <span class="tile yoko {% if meld.tiles[2].red %}red{% endif %}">
+                                {{ meld.tiles[2].tile_name }}
+                            </span>
+                        {% else %}
+                            <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                                {{ meld.tiles[2].tile_name }}
+                            </span>
+                        {% endif %}
+                        <span class="tile {% if meld.tiles[3].red %}red{% endif %}">
+                            {{ meld.tiles[3].tile_name }}
+                        </span>
+                    {% elif room_state.get_shimocha(player.id) == meld.from_player_id %}
+                        <span class="tile {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        {% if meld.meld_branch == "kakan" %}
+                            <span class="tile yoko {% if meld.tiles[2].red %}red{% endif %}">
+                                {{ meld.tiles[2].tile_name }}
+                            </span>
+                        {% else %}
+                            <span class="tile {% if meld.tiles[2].red %}red{% endif %}">
+                                {{ meld.tiles[2].tile_name }}
+                            </span>
+                        {% endif %}
+                        <span class="tile yoko {% if meld.tiles[3].red %}red{% endif %}">
+                            {{ meld.tiles[3].tile_name }}
+                        </span>
+                    {% else %}
+                        <span class="tile yoko {% if meld.tiles[0].red %}red{% endif %}">
+                            {{ meld.tiles[0].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[1].red %}red{% endif %}">
+                            {{ meld.tiles[1].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[2].red %}red{% endif %}">
+                            {{ meld.tiles[2].tile_name }}
+                        </span>
+                        <span class="tile yoko {% if meld.tiles[3].red %}red{% endif %}">
+                            {{ meld.tiles[3].tile_name }}
+                        </span>
+                    {% endif %}
+                {% elif meld.meld_type == "ron" %}
+                    <span class="tile yoko {% if meld.tiles[0].red %}red{% endif %}">
+                        {{ meld.tiles[0].tile_name }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- 捨て牌 -->
+<div class="discards">
+    <strong>捨て牌:</strong>
+    {% for discard in player.discards %}
+        {% if discard.is_meld %}
+            {% if discard.is_riichi %}
+                <span class="tile yoko meld {% if discard.tile.red %}red{% endif %}">
+                    {{ discard.tile.tile_name }}
+                </span>
+            {% else %}
+                <span class="tile meld {% if discard.tile.red %}red{% endif %}">
+                    {{ discard.tile.tile_name }}
+                </span>
+            {% endif %}
+        {% else %}
+            {% if discard.is_riichi %}
+                <span class="tile yoko {% if discard.tile.red %}red{% endif %}">
+                    {{ discard.tile.tile_name }}
+                </span>
+            {% else %}
+                <span class="tile {% if discard.tile.red %}red{% endif %}">
+                    {{ discard.tile.tile_name }}
+                </span>
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+</div>
+

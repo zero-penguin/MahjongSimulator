@@ -1,0 +1,27 @@
+<div id="gameStartArea"></div>
+
+<h2>順位リザルト</h2>
+
+<div id="gameInfo">
+    <span style="display: none;">
+        <input type="hidden" id="btnAutoStop" />
+        {% for player_id in room_state.players %}
+            <input type="checkbox" id="player{{ player_id }}cpu" value="0" {% if room_state.players[player_id].ai_mode %}checked{% endif %} />
+            <input type="hidden" id="name{{ player_id }}" value="{{ room_state.players[player_id].name }}" />
+            <input type="hidden" id="cpu{{ player_id }}" value="{{ room_state.players[player_id].id }}" />
+        {% endfor %}
+    </span>
+
+    <button id="btnGameEnd" onclick="GameEnd()">終了</button>
+</div>
+
+<!-- プレイヤー情報 -->
+<div id="players">
+    {% for player in room_state.get_ranking() %}
+    <div class="player">
+        <h3>{{ player.name }}</h3>
+        <p><strong>得点:</strong> {{ player.points }} 点</p>
+    </div>
+    {% endfor %}
+</div>
+

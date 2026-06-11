@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>麻雀ゲーム</title>
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="stylesheet" href="/static/css/observation_room.css">
+    </head>
+    <body>
+        <script>
+            function Move(){
+                var room_id = document.getElementById("room_id").value;
+                window.location.href = "/r/" + room_id;
+            }
+            function Spectating(){
+                var room_id = document.getElementById("room_id").value;
+                window.location.href = "/s/" + room_id;
+            }
+            // プレイヤー待機画面に遷移する
+            function MoveWaitingRoom(){
+                var room_id = document.getElementById("room_id").value;
+                window.location.href = "/w/" + room_id;
+            }
+        </script>
+
+        <select id="room_id">
+            <option value="1">ルーム ぬ</option>
+            <option value="2">ルーム る</option>
+            <option value="3">ルーム ぽ</option>
+        </select>
+        <button onclick="Move()">卓移動</button>
+        <button onclick="Spectating()">観戦モード(暫定)</button>
+        <button onclick="MoveWaitingRoom()">リアル対戦プレイヤー待機画面へ</button>
+    </body>
+</html>
